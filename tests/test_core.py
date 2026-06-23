@@ -5,6 +5,7 @@ from game_of_life.core import (
     count_live_neighbors,
     create_empty_grid,
     format_grid,
+    next_cell_state,
 )
 
 
@@ -28,9 +29,31 @@ class TestCoreTemplate(unittest.TestCase):
         rendered = format_grid(grid, alive="X", dead="-")
         self.assertEqual("X -\n- X", rendered)
 
-    def test_compute_next_generation_requires_learner_logic(self):
-        with self.assertRaises(NotImplementedError):
-            compute_next_generation([[0]])
+    def test_next_cell_state_applies_conway_rules(self):
+        self.assertEqual(0, next_cell_state(current_state=1, live_neighbors=1))
+        self.assertEqual(1, next_cell_state(current_state=1, live_neighbors=2))
+        self.assertEqual(1, next_cell_state(current_state=1, live_neighbors=3))
+        self.assertEqual(0, next_cell_state(current_state=1, live_neighbors=4))
+        self.assertEqual(1, next_cell_state(current_state=0, live_neighbors=3))
+        self.assertEqual(0, next_cell_state(current_state=0, live_neighbors=2))
+
+    def test_compute_next_generation_evolves_blinker_pattern(self):
+        grid = [
+            [0, 0, 0],
+            [1, 1, 1],
+            [0, 0, 0],
+        ]
+
+        next_generation = compute_next_generation(grid)
+
+        self.assertEqual(
+            [
+                [0, 1, 0],
+                [0, 1, 0],
+                [0, 1, 0],
+            ],
+            next_generation,
+        )
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ def count_live_neighbors(grid: Grid, row: int, col: int) -> int:
 
 
 def next_cell_state(current_state: int, live_neighbors: int) -> int:
-    """TODO for learners: implement Conway's rules for one cell.
+    """Apply Conway's rules for one cell.
 
     Rules reminder:
     - Any live cell with fewer than 2 live neighbors dies.
@@ -50,7 +50,14 @@ def next_cell_state(current_state: int, live_neighbors: int) -> int:
     - Any live cell with more than 3 live neighbors dies.
     - Any dead cell with exactly 3 live neighbors becomes alive.
     """
-    raise NotImplementedError("Implement next_cell_state in game_of_life/core.py")
+    if current_state == 1:
+        if live_neighbors == 2 or live_neighbors == 3:
+            return 1
+        return 0
+
+    if live_neighbors == 3:
+        return 1
+    return 0
 
 
 def compute_next_generation(grid: Grid) -> Grid:
